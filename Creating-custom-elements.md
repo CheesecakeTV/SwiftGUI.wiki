@@ -115,7 +115,7 @@ These attributes where created for the sole purpose of overwriting them.
 ### defaults
 Class derived from `GlobalOptions.DEFAULT_OPTIONS_CLASS`.
 Used to set options per default.
-See [default options](#default-options) for more details.
+See [default options](default-options) for more details.
 
 
 
