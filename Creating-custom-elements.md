@@ -111,12 +111,49 @@ You can create your own custom widget from scratch, but I'd recommend just deriv
 These attributes where created for the sole purpose of overwriting them.
 
 **Remember: Some of them still need their super-method to be called.**
+### _get_value()
+The return of this method is returned when you read the `value` attribute.
+It's the proper way to tell SwiftGUI, which value this element has at the moment.
+
+### set_value(val)
+Guess what this does...
 
 ### defaults
 Class derived from `GlobalOptions.DEFAULT_OPTIONS_CLASS`.
 Used to set options per default.
 See [default options](Creating-custom-elements#default-options) for more details.
 
+### _flag_init()
+A good place to set default element-flags.
+Almost the beginning of the init-procedure.
+
+### _personal_init_inherit()
+A good place to do whatever you want right before the tk-widget is initialized.
+
+### 
+
+
+## Useful methods/attributes to use
+
+### window
+References the `sg.Window` this element is in
+
+### parent
+References the next-higher sg-element
+
+### add_flags(), remove_flags(), has_flag()
+These can be used to set element-flags (States this element is in).
+Create custom flags by deriving from `ElementFlag`:
+```py
+from SwiftGUI import ElementFlag
+
+class MyFlags(ElementFlag):
+    IS_MY_FLAG = 100 # Start with 100, flags before 100 are reserved for me!
+    IS_ANOTHER_FLAG = 101
+```
+You can achieve the same by creating bool-attributes inside your custom-widget, but flags are a little less annoying to handle.
+
+### 
 
 
 
