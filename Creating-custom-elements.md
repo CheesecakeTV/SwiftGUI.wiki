@@ -130,7 +130,45 @@ Almost the beginning of the init-procedure.
 ### _personal_init_inherit()
 A good place to do whatever you want right before the tk-widget is initialized.
 
-### 
+### _init_widget_for_inherrit()
+**Dont' forget the super-call, and return it!**\
+Only does one thing: Call the widget-class (`_tk_widget_class`) to instantiate the actual tk-widget.
+
+If you are to lazy to work yourself through this big structure of methods, you may use this one instead.
+Very straight-forward.
+
+### _update_special_key()
+When you use `.update`, or initialize the element, all "updated" keys will be passed through ("unfiltered") to the tk_widget.
+
+But before they will go through `_update_special_key` one by one.
+This way, you can add more complex functionality to certain keys.
+
+**To exclude a key from being passed to the tk_widget, return anything inside this function!**
+
+An implementation might look like this:
+```py
+    def _update_special_key(self,key:str,new_val:any) -> bool|None:
+        # Fish out all special keys to process them seperately
+        match key:
+            case "font_underline":
+                self._underline = self.defaults.single(key,new_val)
+                self.add_flags(ElementFlag.UPDATE_FONT)
+
+            case "text_color":
+                # Replace the key "text_color" with "foreground", because "text_color" is much easier to interpret
+                self._tk_kwargs["foreground"] = self.defaults.single(key,new_val)
+
+            case _: # Not a match, so the key won't be picked out
+                return False
+
+        return True # Key matched, so pick it out, don't pass it to tk_widget
+```
+
+### _apply_update()
+**Don't forget the super-call!**
+
+Applies all performed updates from a single `.update()` call.
+Great place to do something before/after persisting the update.
 
 
 ## Useful methods/attributes to use
@@ -153,7 +191,9 @@ class MyFlags(ElementFlag):
 ```
 You can achieve the same by creating bool-attributes inside your custom-widget, but flags are a little less annoying to handle.
 
-### 
+### bind_event()
+Standard user-function.
+See user-guide for further information.
 
 
 
