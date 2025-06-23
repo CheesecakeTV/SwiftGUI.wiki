@@ -75,6 +75,26 @@ To set the variable, `self._set_tk_target_variable` is used:
 - First argument is the type of variable. tkinter has four: `StringVar`, `IntVar`, `BoolVar` and `DoubleVar`
 - Second argument is the variable-key of the tkinter-widget. This can differ from widget to widget. For `tk.Label`, it is `"textvariable"`.
 - `default_key` is used to determine the starting-value (aka default-value). Since we create the widget using `sg.Example(key="MyText",text="It does work...")`, the key is `"text"`. Just take whatever the parameter is called.
+- `default_value` may be used to set a literal starting-value, which is set, when `default_key` doesn't exist.
+
+Now, the Example-Element works correctly and we can even change the text using `instance.value`:
+```py
+import SwiftGUI as sg
+
+layout = [
+    [
+        sg.Example(key="MyText",text="It does work..."),
+    ],[
+        sg.Button(text="Generate event",key="Hi")
+    ]
+]
+
+w = sg.Window(layout)
+print(w.loop()) # 'MyText': 'It does work...'
+print(w["MyText"].value)    # This works too
+w["MyText"].value = "Changed!"  # Value changes next time w.loop() is called
+w.loop()
+```
 
 
 # Custom widgets
