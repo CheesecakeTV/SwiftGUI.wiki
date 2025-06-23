@@ -98,6 +98,14 @@ w["MyText"].value = "Changed!"  # Value changes next time w.loop() is called
 w.loop()
 ```
 
+## Changing keys
+Sometimes, the tk-key isn't as clear as it should be. It would be nice to decide how to call it yourself.
+
+That's why SwiftGUI let's you "transfer" one key to another quite easily.
+Just add the `_transfer_key`-attribute (dictionary) to your class.
+
+`Key` will be where to transfer from (what the user enters), `val` where to transfer to (the tkinter-key).
+
 
 # Custom widgets
 This is where the fun begins!
