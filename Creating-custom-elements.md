@@ -15,6 +15,10 @@ I differentiate between the following types of elements:
 # Widgets
 The easiest case.
 If you just want to wrap a widget, so it fits into sg-layouts, use the following template:
-
+```py
+class Example(BaseWidget):
+    _tk_widget_class = tk.Text  # Class of your tk-widget
+    defaults = DEFAULT_OPTIONS_CLASS      # Default options to be applied
+```
 
 
