@@ -18,12 +18,14 @@ The easiest case.
 If you just want to wrap a widget, so it fits into sg-layouts, use the following template:
 ```py
 class Example(BaseWidget):
-    _tk_widget_class = tk.Text  # Class of your tk-widget, text in this case
+    _tk_widget_class = tk.Label  # Class of your tk-widget, Label (text) in this case
 ```
 
 That's it. Now you can have a `tk-widget` living inside the sg-window:
 
 ```py
+import SwiftGUI as sg
+
 layout = [
     [
         sg.Example(text="It does work...")
@@ -98,6 +100,23 @@ w.loop()
 
 
 # Custom widgets
+This is where the fun begins!
+
+You can create your own custom widget from scratch, but I'd recommend just deriving it from an existing widget.
+
+...
+
+
+## Useful methods/attributes to overwrite
+These attributes where created for the sole purpose of overwriting them.
+
+**Remember: Some of them still need their super-method to be called.**
+
+### defaults
+Class derived from `GlobalOptions.DEFAULT_OPTIONS_CLASS`.
+Used to set options per default.
+See [default options](https://github.com/CheesecakeTV/SwiftGUI/wiki/Creating-custom-elements#default-options) for more details.
+
 
 
 
