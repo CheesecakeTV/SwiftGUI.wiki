@@ -100,14 +100,42 @@ layout:list[list[sg.BaseElement]] = [
     ]
 ]
 ```
-It will generate this text:
+It will generate this text:\
 ![image](https://github.com/user-attachments/assets/f12a6d55-e606-448c-9f5b-c70f6d51cf67)
 As you can see, swiftGUI provides pre-made colors and fonts (only for windows atm). 
 
 Preview all colors by calling `sg.preview_all_colors()`.\
 You can also use custom colors, by either entering a hex-code (e.g.: `#FF0020`), or using the rgb-function (e.g.: `sg.rgb(255, 0, 32)`).
 
+## Input
+Inputs allow the user to enter one-lined texts into your GUI.
+You may use the alias `sg.In` instead of `sg.Input`, it's the same thing.
 
+You can reuse most of the options from `sg.Text`, since both elements display a text:
+```py
+layout:list[list[sg.BaseElement]] = [
+    [
+        sg.In(
+            text="This will be displayed in the beginning",
+            width=60,   # Reserve space for 30 characters long, no matter how long the text actually is
+            background_color=sg.Color.gold,    # Background-color
+            text_color=sg.Color.navy,  # Text/font-color
+
+            fonttype=sg.font_windows.Comic_Sans_MS, # Who doesn't like comic-sans?
+            fontsize=14,    # Size of the text
+        )
+    ]
+]
+```
+
+![image](https://github.com/user-attachments/assets/c0115002-7ef2-4924-a862-e43b121af5c2)
+
+How to actually read what the user wrote in there will be explained later.
+
+It is possible to make this element "readonly", doing exactly what you think it does.
+The user will still be able to copy the text inside, but can't enter anything.
+That's pretty useful if you just want to display values for the user.
+You could use an `sg.Text`, but `sg.Input` looks better and is more convenient.
 
 
 
