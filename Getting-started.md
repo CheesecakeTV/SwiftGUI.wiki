@@ -71,5 +71,11 @@ layout:list[list[sg.BaseElement]] = [
 
 Notice how every list inside the layout-list is its own row.
 
+# Basic elements
 
+There are a couple of elements you can choose from.
+
+They each have a ton of options you can use to customize the element, but we will only focus on the common ones in this tutorial.
+
+## Text
 
