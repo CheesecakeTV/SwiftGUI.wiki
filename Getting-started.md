@@ -290,3 +290,54 @@ Done.
 
 You can also pass a value (`w.throw_event(key,value)`), which will be added to the value-dict (explained later) under the given key.
 
+# Reading and changing values
+In swiftGUI, you can read and write values pretty easily.
+
+Reading: `w[key].value`\
+Writing: `w[key].value = new_value`, or `w[key].set_value(new_value)`
+
+What exactly you are reading/writing depends on the type of element.
+For `sg.Input`-Elements, `w[key].value` returns the text shown to the user as a string.
+
+In my opinion, it's fairly obvious, what type the value has.
+But I do try to add as many typehints as possible, to make it as easy as possible.
+
+Note that for `w[key]` to work, the element needs a key.
+If you don't specify a key, the element can't be accessed this way.
+
+The sole purpose of `w[key]` is to return the element you put into the layout, so you could just save it in a variable before putting it in:
+```py
+### Layout ###
+my_text = sg.T("Hello World")
+layout:list[list[sg.BaseElement]] = [
+    [
+        my_text
+    ]
+]
+
+w = sg.Window(layout)
+
+### Additional configurations/actions ###
+my_text.value = "Hello GitHub"
+```
+
+# Updating the layout
+You can change most of the configuration of layout-elements after creating the window.
+This way, you could e.g. make buttons change color, disable Input-elements, make text jump from one side to another, etc.
+
+To update an element, get the reference (you could use `w[key]`) and call `.update` on it.
+`.update` accepts most of the parameters the element itself accepts and if not, Python will tell you.
+There are no annotations of `.update` atm, but I'm working on it...
+
+Examples:
+
+To update the background-color of some Element from a previous example:
+```py
+w["Input"].update(background_color = sg.Color.red)
+```
+
+To disable a button:
+```py
+w["ButtonKey"].update(disabled = True)
+```
+You get the idea...
