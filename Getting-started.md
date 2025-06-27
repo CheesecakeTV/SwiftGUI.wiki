@@ -280,3 +280,13 @@ yourElement.bind_event(sg.Event.ClickAny,key_extention="_Click").bind_event(sg.E
 `key_extention` will be appended to the normal key, so the `ClickAny`-event will throw `Input_Click`.\
 `key` replaces the key all together, so the `MouseEnter`-event will throw `MouseEnter`.
 
+## Throwing events from different threads
+Threading can be tricky for Python-beginners.
+If you don't know how to use threading, skip this part.
+If you do know threading, this part is very easy.
+
+Just call `w.throw_event(key)` on a different thread.\
+Done.
+
+You can also pass a value (`w.throw_event(key,value)`), which will be added to the value-dict (explained later) under the given key.
+
