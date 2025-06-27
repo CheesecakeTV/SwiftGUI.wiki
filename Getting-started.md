@@ -275,7 +275,8 @@ The `sg.Input`-element will not only throw an event once its text changed (`defa
 Unfortunately, any of these events will throw the same key: `"Input"`.
 To keep them apart, you can use the parameters `key_extention` and `key` of `bind_event`:
 ```py
-.bind_event(sg.Event.ClickAny,key_extention="_Click").bind_event(sg.Event.MouseEnter,key="MouseEnter")
+yourElement.bind_event(sg.Event.ClickAny,key_extention="_Click").bind_event(sg.Event.MouseEnter,key="MouseEnter")
 ```
 `key_extention` will be appended to the normal key, so the `ClickAny`-event will throw `Input_Click`.\
-`key` replaces the key alltogether, so the `MouseEnter`-event will throw `MouseEnter`.
+`key` replaces the key all together, so the `MouseEnter`-event will throw `MouseEnter`.
+
