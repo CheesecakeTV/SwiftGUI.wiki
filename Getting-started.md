@@ -137,5 +137,114 @@ The user will still be able to copy the text inside, but can't enter anything.
 That's pretty useful if you just want to display values for the user.
 You could use an `sg.Text`, but `sg.Input` looks better and is more convenient.
 
+# Breaking out of the loop (events)
 
+Remember this part of your template:
+```py
+### Main loop ###
+for e,v in w:
+    ...
+```
+As you might have noticed, the script will get stuck here.
+The for-loop somehow won't be executed.
+
+That's because you need to "throw" an event to go through the loop a single time.
+
+There are 4 main ways to configure events:
+- Using event-elements like `sg.Button`
+- Enabling the default-events for interactive elements like `sg.Input`
+- Binding custom events
+- Throwing events manually from a different thread
+
+All of these ways have something essential in common: **You have to set a key to throw an event to the loop!**\
+If you do not set a key, the loop will pause until you close the window.
+
+Whenever an event gets thrown, `e` will be set to the corresponding key (See the examples below).
+
+## Using buttons, or default events
+The first two ways are the easiest.
+A button already comes with a builtin event.
+Just set a key and you are good to go:
+```py
+import SwiftGUI as sg
+
+### Global options ###
+
+
+### Layout ###
+layout:list[list[sg.BaseElement]] = [
+    [
+        sg.Button(
+            "Button 1",
+            key="B1",
+            fontsize=14,
+        ),
+        sg.Button(
+            "Button 2",
+            key="B2",
+            fontsize=14,
+        )
+    ]
+]
+
+w = sg.Window(layout)
+
+### Additional configurations/actions ###
+
+
+### Main loop ###
+for e,v in w:
+    print("Event:",e)
+
+    if e == "B1":
+        print("Button 1 was pressed!")
+
+    if e == "B2":
+        print("Button 2 was pressed!")
+
+### After window was closed ###
+```
+This structure is the basic idea behind swiftGUI (PySimpleGUI did it waaaaaay before I did...).
+You now know how to differentiate between events and execute code accordingly.
+
+To not slow down your code, Elements like `sg.Input` won't naturally throw an event.
+You have to specifically ask for it:
+
+Any element the user can interact with (`sg.Input`) has the parameter `default_event`.
+Set this to `True` and an event will be thrown as soon as the user does something to the element.
+What exactly the user has to do is dependent on the type of element, but obvious most of the times.
+**Remember to set a key!**
+```py
+import SwiftGUI as sg
+
+### Global options ###
+
+
+### Layout ###
+layout:list[list[sg.BaseElement]] = [
+    [
+        sg.In(
+            fontsize=20,
+            default_event=True,
+            key="Input"
+        )
+    ]
+]
+
+w = sg.Window(layout)
+
+### Additional configurations/actions ###
+
+
+### Main loop ###
+for e,v in w:
+    print("Event:",e)
+
+    if e == "Input":
+        print("The sg.Input was changed!")
+
+### After window was closed ###
+```
+
+How to actually read what was written into the `sg.Input` will be explained later.
 
