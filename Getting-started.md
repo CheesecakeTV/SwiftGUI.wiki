@@ -78,4 +78,36 @@ There are a couple of elements you can choose from.
 They each have a ton of options you can use to customize the element, but we will only focus on the common ones in this tutorial.
 
 ## Text
+This element allows you to display some text inside your GUI (Who would have guessed...).
+`sg.Text` is the actual class, but I would use its alias `sg.T`. Does the exact same thing.
+
+Like most elements, texts have a lot of options to customize them.
+
+Consider this example:
+```py
+layout:list[list[sg.BaseElement]] = [
+    [
+        sg.T(
+            # \n is the newline-character and will add a line-break
+            "I'm a text.\nI have a couple of options you should know about...",
+            width=60,   # Reserve space for 30 characters long, no matter how long the text actually is
+            background_color=sg.Color.gold,    # Background-color
+            text_color=sg.Color.navy,  # Text/font-color
+
+            fonttype=sg.font_windows.Comic_Sans_MS, # Who doesn't like comic-sans?
+            fontsize=14,    # Size of the text
+        )
+    ]
+]
+```
+It will generate this text:
+![image](https://github.com/user-attachments/assets/f12a6d55-e606-448c-9f5b-c70f6d51cf67)
+As you can see, swiftGUI provides pre-made colors and fonts (only for windows atm). 
+
+Preview all colors by calling `sg.preview_all_colors()`.\
+You can also use custom colors, by either entering a hex-code (e.g.: `#FF0020`), or using the rgb-function (e.g.: `sg.rgb(255, 0, 32)`).
+
+
+
+
 
