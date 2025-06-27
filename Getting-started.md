@@ -248,3 +248,34 @@ for e,v in w:
 
 How to actually read what was written into the `sg.Input` will be explained later.
 
+## Binding custom events
+SwiftGUI is based on `tkinter`, a builtin package.
+`tkinter` offers a lot of different events you can throw: [TKinter reference](https://anzeljg.github.io/rin2/book2/2405/docs/tkinter/event-types.html)
+You don't need to know most of these, but it can be useful to know what's possible.
+
+"Binding" events is done via the corresponding event-string, some of which are listed in the linked tkinter-reference.
+To make your life easier, SwiftGUI offers the class `Event`, which contains the most common event-strings.
+
+Bind an event by calling `.bind_event` on the elements instance.
+To make your life even more easier, `.bind_event` returns the instance itself, so you can call it directly inside your layout:
+```py
+### Layout ###
+layout:list[list[sg.BaseElement]] = [
+    [
+        sg.In(
+            fontsize=20,
+            default_event=True,
+            key="Input"
+        ).bind_event(sg.Event.ClickAny).bind_event(sg.Event.MouseEnter)
+    ]
+]
+```
+The `sg.Input`-element will not only throw an event once its text changed (`default_event = True`), but also when any mouse-button is clicked on it (`.bind_event(sg.Event.ClickAny)`), or the mouse simply enters the element (`.bind_event(sg.Event.MouseEnter)`).
+
+Unfortunately, any of these events will throw the same key: `"Input"`.
+To keep them apart, you can use the parameters `key_extention` and `key` of `bind_event`:
+```py
+.bind_event(sg.Event.ClickAny,key_extention="_Click").bind_event(sg.Event.MouseEnter,key="MouseEnter")
+```
+`key_extention` will be appended to the normal key, so the `ClickAny`-event will throw `Input_Click`.\
+`key` replaces the key alltogether, so the `MouseEnter`-event will throw `MouseEnter`.
