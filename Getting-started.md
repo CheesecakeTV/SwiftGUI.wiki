@@ -55,7 +55,7 @@ layout:list[list[sg.BaseElement]] = [
     ]
 ]
 ```
-![alt text](image.png)
+![image](https://github.com/user-attachments/assets/c4a4ef46-e5de-426c-8ab9-574ffdc74c0d)
 
 Two text-elements vertically aligned:
 ```py
@@ -67,7 +67,7 @@ layout:list[list[sg.BaseElement]] = [
     ]
 ]
 ```
-![alt text](image-1.png)
+![image](https://github.com/user-attachments/assets/c138a178-1c0b-4c31-84f5-c23c667e2869)
 
 Notice how every list inside the layout-list is its own row.
 
