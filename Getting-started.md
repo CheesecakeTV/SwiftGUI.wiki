@@ -137,6 +137,64 @@ The user will still be able to copy the text inside, but can't enter anything.
 That's pretty useful if you just want to display values for the user.
 You could use an `sg.Text`, but `sg.Input` looks better and is more convenient.
 
+## Button
+
+`sg.Button` creates a button the user can press to trigger certain things.
+How to actually trigger something with a button will be explained later.
+
+Many options for it are the same as for `sg.Text`, because buttons usually display a text:
+```py
+### Layout ###
+layout:list[list[sg.BaseElement]] = [
+    [
+        sg.T("My button:")
+    ],[
+        sg.Button(
+            "Push me!", # Button-text
+            fonttype=sg.font_windows.Comic_Sans_MS, # I still like comic-sans
+            fontsize=14,    # Bigger
+            font_underline=True,    # Underline the text
+            width=20,   # Width in characters
+            height=5,   # Height in rows
+            background_color=sg.Color.cadet_blue,   # Color of the button
+            background_color_active=sg.Color.gold,  # While pressing the button, it turns "golden"
+        )
+    ],[
+        sg.T("Amazing!")
+    ]
+]
+```
+
+![image](https://github.com/user-attachments/assets/58732fcd-c599-4f52-b51a-0241de4de4e2)
+
+Buttons have a ton of additional options.
+Like setting a bitmap (image) as the button-text:
+```py
+### Layout ###
+layout:list[list[sg.BaseElement]] = [
+    [
+        sg.T("My button:")
+    ],[
+        sg.Button(
+            bitmap="hourglass",
+            text_color=sg.Color.red,
+            width=25,
+            height=25,
+        )
+    ],[
+        sg.T("Amazing!")
+    ]
+]
+```
+![image](https://github.com/user-attachments/assets/5c7391b4-ecda-4c06-8395-81e8ea632d98)
+
+It really pays off to read the documentation (once I am done writing it...).
+
+Available bitmaps are proposed by the autocomplete-feature of your IDE (tested it in PyCharm), usually by pressing `Ctrl + Space`:
+
+![image](https://github.com/user-attachments/assets/47ae5d30-299b-4abc-a6f0-95f6c345fb9e)
+
+
 # Breaking out of the loop (events)
 
 Remember this part of your template:
