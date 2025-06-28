@@ -53,6 +53,8 @@ sg.Button(
 )
 ```
 
+**You can also add key-functions to custom events using `.bind_event` on the element.** (Remember this, it's important)
+
 # Parameters
 This feature looks pretty basic so far.
 The functions seem to only be able to do the exact same thing every call.
@@ -127,3 +129,30 @@ That's why `SwiftGUI` includes a bunch of common key-functions and "key-function
 
 Every one of them has it's own docstring, you can find them [here](https://github.com/CheesecakeTV/SwiftGUI/blob/c573a78ee0fa9ea5565a76556aeba9d930dc98f4/src/SwiftGUI/KeyFunctions.py).
 
+Example: We can use a key-function to implement the example mentioned at the beginning of this tutorial.
+Let's create an input-element that can be cleared by pressing a button:
+```py
+### Layout ###
+layout:list[list[sg.BaseElement]] = [
+    [
+        sg.In(
+            key="Input"
+        ),
+        sg.Button(
+            "Clear",
+            key_function=sg.KeyFunctions.set_value_to(elem_key="Input")
+        )
+    ]
+]
+```
+If we look at `sg.KeyFunctions.set_value_to`, we can see, that it is a function returning another function.
+The returned function is the actual key-function and looks like this:
+```py
+def temp(w):
+    w[elem_key].value = new_value
+```
+Simple, yet elegant and very useful.
+
+Get used to using key-functions, they are truly awesome.
+
+By the way, I'm the most humble person in the world. Noone knows humble better than me.
