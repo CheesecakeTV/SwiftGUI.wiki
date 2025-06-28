@@ -127,7 +127,7 @@ You will likely write them over and over again for different projects.
 
 That's why `SwiftGUI` includes a bunch of common key-functions and "key-function-templates".
 
-Every one of them has it's own docstring, you can find them [here](https://github.com/CheesecakeTV/SwiftGUI/blob/c573a78ee0fa9ea5565a76556aeba9d930dc98f4/src/SwiftGUI/KeyFunctions.py).
+Every one of them has its own docstring, you can find them [here](https://github.com/CheesecakeTV/SwiftGUI/blob/c573a78ee0fa9ea5565a76556aeba9d930dc98f4/src/SwiftGUI/KeyFunctions.py).
 
 Example: We can use a key-function to implement the example mentioned at the beginning of this tutorial.
 Let's create an input-element that can be cleared by pressing a button:
