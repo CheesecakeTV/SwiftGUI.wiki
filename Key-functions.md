@@ -67,7 +67,7 @@ If you create parameters with these names, they will be written accordingly:
 - `val`   - Value (Value of the event-element, same as `w[key].value` if you set a key)
 - `elem`  - Element (Element that caused the event, same as `w[key]`, if you set a key)
 
-Example: Let's create an input-element that prints its value to console after being changed:
+Example: Let's create an input-element that prints its value to the console after being changed:
 ```py
 ### Layout ###
 layout:list[list[sg.BaseElement]] = [
@@ -79,4 +79,51 @@ layout:list[list[sg.BaseElement]] = [
     ]
 ]
 ```
+
+Example: Let's change the inputs background-color depending on weather an input number is odd or even:
+```py
+### Global options ###
+def change_if_value_is_even(val, elem):
+    try:
+        if int(val) % 2 == 0:   # Even
+            elem.update(background_color = sg.Color.sea_green)
+        else:
+            elem.update(background_color=sg.Color.light_blue)
+    except ValueError: # Not a number
+        elem.update(background_color=sg.Color.orange)
+
+
+### Layout ###
+layout:list[list[sg.BaseElement]] = [
+    [
+        sg.In(
+            default_event=True,
+            key_function=change_if_value_is_even,
+        )
+    ]
+]
+```
+Try it yourself, it works perfectly.
+
+The best part is, we can simply duplicate the input-element while preserving its functionality:
+```py
+### Layout ###
+layout:list[list[sg.BaseElement]] = [
+    [sg.In(default_event=True,key_function=change_if_value_is_even)],
+    [sg.In(default_event=True, key_function=change_if_value_is_even)],
+    [sg.In(default_event=True, key_function=change_if_value_is_even)],
+    [sg.In(default_event=True, key_function=change_if_value_is_even)],
+    [sg.In(default_event=True, key_function=change_if_value_is_even)],
+]
+```
+![image](https://github.com/user-attachments/assets/7e73035d-3fc1-42a9-bd49-b7150cfcdaad)
+
+# Pre-made KeyFunctions
+
+Some key-functions are pretty common (at least for me).
+You will likely write them over and over again for different projects.
+
+That's why `SwiftGUI` includes a bunch of common key-functions and "key-function-templates".
+
+Every one of them has it's own docstring, you can find them [here](https://github.com/CheesecakeTV/SwiftGUI/blob/c573a78ee0fa9ea5565a76556aeba9d930dc98f4/src/SwiftGUI/KeyFunctions.py).
 
