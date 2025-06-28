@@ -13,7 +13,7 @@ The solution: Define the action (function) to do when creating the element, usin
 When creating elements, or binding events, you not only have the option to bind a key, but also a function (or multiple functions) that should be called when the event is thrown.
 **You do not need to define a key if you define at least one event-function.**
 
-Let's create a button that prints "hello world" to the console when pressed:
+Example: Let's create a button that prints "hello world" to the console when pressed:
 ```py
 import SwiftGUI as sg
 
@@ -44,11 +44,39 @@ The main loop is still empty, yet the lambda-function is called when the button 
 
 You can also add more than one key-function by putting them inside a list/tuple:
 ```py
-        sg.Button(
-            "Print hello World!",
-            key_function=[
-                lambda :print("Hello World"),
-                lambda :print("Another key-function!"),
-            ]
-        )
+sg.Button(
+    "Print hello World!",
+    key_function=[
+        lambda: print("Hello World"),
+        lambda: print("Another key-function!"),
+    ]
+)
 ```
+
+# Parameters
+This feature looks pretty basic so far.
+The functions seem to only be able to do the exact same thing every call.
+
+Here's the best part about key-functions:
+You can "request" certain information about the GUI by using parameters.
+
+If you create parameters with these names, they will be written accordingly:
+- `w`     - Window (the window, called `w` in the template)
+- `e`     - Event (Event-key, if you did define it, same as `e` of the template)
+- `v`     - Values (All values as a dict, same as `v` of the template)
+- `val`   - Value (Value of the event-element, same as `w[key].value` if you set a key)
+- `elem`  - Element (Element that caused the event, same as `w[key]`, if you set a key)
+
+Example: Let's create an input-element that prints its value to console after being changed:
+```py
+### Layout ###
+layout:list[list[sg.BaseElement]] = [
+    [
+        sg.In(
+            default_event=True,
+            key_function=lambda val:print("New value:",val),
+        )
+    ]
+]
+```
+
