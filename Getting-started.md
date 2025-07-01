@@ -1,7 +1,7 @@
 
 # Getting started
 
-This tutorial will help you creating great, complicated interfaces
+This tutorial will help you create easy and very useful interfaces.
 
 If you haven't already, install it using pip:
 ```bash
