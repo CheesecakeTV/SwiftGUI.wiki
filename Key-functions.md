@@ -156,3 +156,13 @@ Simple, yet elegant and very useful.
 Get used to using key-functions, they are truly awesome.
 
 By the way, I'm the most humble person in the world. Noone knows humble better than me.
+
+# Chaining key-functions
+Instead of a single key-function, you may pass a list (or any iterable) of multiple functions instead.
+The functions will be called one after another.
+
+**There is a nasty trap to this:** Values will only be refreshed, after all key-functions of an element are executed (for performance reasons).
+
+So, if your first key_functions multiplies the value by 2 and the next one divides by 10, the multiplication will be lost (under certain conditions).
+
+But there's hope! If your key_function returns anything but None, all values will be refreshed directly after execution.
