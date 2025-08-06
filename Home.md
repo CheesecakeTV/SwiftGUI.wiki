@@ -1,6 +1,2 @@
-## Welcome to the SwiftGUI wiki!
 
-This package is still WIP and so is the documentation.
-Once I declare the library to be useful enough, I'll add a big documentation with lots of tutorials (trust me, I'm not a politician).
-
-Most of the explanations are for myself at the moment, but feel free to use them already.
+The docs can be found [here](https://github.com/CheesecakeTV/SwiftGUI/tree/27aacac25a0374561c76ce4ea972cd676ebc75f1/Docs) now.
