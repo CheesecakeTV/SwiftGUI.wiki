@@ -1,7 +1,1 @@
-# Tutorials (beginners)
-[Getting started (begin here)](https://github.com/CheesecakeTV/SwiftGUI/wiki/Getting-started#getting-started)
-
-[Key-functions](https://github.com/CheesecakeTV/SwiftGUI/wiki/Key-functions)
-
-# Tutorials (advanced)
-[Creating custom Elements](https://github.com/CheesecakeTV/SwiftGUI/wiki/Creating-custom-elements)
+Read the docs [here](https://github.com/CheesecakeTV/SwiftGUI/tree/27aacac25a0374561c76ce4ea972cd676ebc75f1/Docs)
